@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + TS</title>
+    <style>
+        #map { height: 400px; width: 100%; }
+    </style>
+    
+  </head>
+  <body>
+
+
+    <div class="container">
+      <div class="tabs">
+          <button class="tab-button active" id="createTab">Create Order</button>
+          <button class="tab-button" id="viewTab">View Orders</button>
+          <button class="tab-button" id="updateTab">Update Order</button>
+          <button class="tab-button" id="verifyTab">Verify Order</button>
+          <button class="tab-button" id="cancelTab">Cancel Order</button>
+      </div>
+
+      <div id="create" class="tab-content active">
+          <h2>Create Order</h2>
+          <form id="createOrderForm">
+              <label for="description">Description:</label>
+              <input type="text" id="description" required><br>
+              
+              <label for="from">From:</label>
+              <input type="text" id="from" required><br>
+              
+              <label for="to">To:</label>
+              <input type="text" id="to" required><br>
+              
+              <label for="address">Address:</label>
+              <input type="text" id="address" required><br>
+
+              
+              <label for="price">Price:</label>
+              <input type="number" id="price" required><br>
+              
+              <button type="submit">Create Order</button>
+          </form>
+      </div>
+
+      <div id="view" class="tab-content">
+    <div id="map"></div>
+
+          <h2>View Orders</h2>
+          <form id="viewOrderForm">
+              <label for="viewOrderId">Enter Order ID:</label>
+              <input type="text" id="viewOrderId" required><br>
+              <button type="submit">View Order</button>
+          </form>
+          <div id="orderDetails"></div>
+      </div>
+
+      <div id="update" class="tab-content">
+          <h2>Update Order</h2>
+          <form id="updateOrderForm">
+              <label for="updateId">Order ID:</label>
+              <input type="text" id="updateId" required><br>
+              <label for="updateStatus">New Status:</label>
+              <select id="updateStatus" required>
+                  <option value="PENDING">Pending</option>
+                  <option value="SHIPPED">Shipped</option>
+                  <option value="DELIVERED">Delivered</option>
+                  <option value="CANCELLED">Cancelled</option>
+              </select><br>
+              <button type="submit">Update Order</button>
+          </form>
+      </div>
+
+      <div id="verify" class="tab-content">
+          <h2>Verify Order</h2>
+          <form id="verifyOrderForm">
+              <label for="verifyId">Order ID:</label>
+              <input type="text" id="verifyId" required><br>
+              
+              <label for="verificationCode">Verification Code:</label>
+              <input type="text" id="verificationCode" required><br>
+              <button type="submit">Verify Order</button>
+          </form>
+      </div>
+
+      <div id="cancel" class="tab-content">
+          <h2>Cancel Order</h2>
+          <form id="cancelOrderForm">
+              <label for="cancelId">Order ID:</label>
+              <input type="text" id="cancelId" required><br>
+              <button type="submit">Cancel Order</button>
+          </form>
+      </div>
+  </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
